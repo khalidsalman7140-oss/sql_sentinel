@@ -1,0 +1,23 @@
+[Unit]
+Description=SQL Sentinel monitoring gateway (%i)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=sql-sentinel
+Group=sql-sentinel
+WorkingDirectory=/opt/sql-sentinel
+EnvironmentFile=/etc/sql-sentinel/%i.env
+Environment=PATH=/opt/sql-sentinel/venv/bin:/usr/bin:/bin
+ExecStart=/bin/sh /opt/sql-sentinel/deploy/start-agent.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=sql-sentinel-%i
+ReadWritePaths=/var/lib/sql-sentinel-%i
+UMask=0077
+[Install]
+WantedBy=multi-user.target

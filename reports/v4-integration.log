@@ -1,0 +1,65 @@
+PASS Central startup: real HTTPS with verified certificate
+PASS Unauthenticated dashboard data rejected
+PASS Owner login creates HttpOnly Secure SameSite session
+PASS No seeded alerts
+PASS CSRF write without token rejected
+PASS Per-site token provisioned once and not listed
+PASS Invalid agent bearer rejected
+PASS Real website login succeeds through gateway
+PASS Ordinary search actually analyzed
+PASS Normal login and search produce no alerts
+nginx: the configuration file /home/user/v4/runtime/integration/nginx.conf syntax is ok
+nginx: configuration file /home/user/v4/runtime/integration/nginx.conf test is successful
+Syntax OK
+PASS Direct: real form login normal
+PASS Direct: injected login reaches parameterized backend but fails login
+PASS Direct: UNION real HTTP classified by ML and delivered over TLS
+PASS Nginx: real form login normal
+PASS Nginx: injected login reaches parameterized backend but fails login
+PASS Nginx: UNION real HTTP classified by ML and delivered over TLS
+PASS Apache: real form login normal
+PASS Apache: injected login reaches parameterized backend but fails login
+PASS Apache: UNION real HTTP classified by ML and delivered over TLS
+PASS Nginx: socket source wins spoofed XFF and Forwarded
+PASS Apache: socket source wins spoofed XFF and Forwarded
+PASS DirectUntrusted: socket source wins spoofed XFF and Forwarded
+PASS JSON input model inference and alert field source
+PASS Encoded SQLi detected with unchanged normalizer
+PASS Unregistered path masked before leaving site
+PASS API does not include raw secrets or personal path
+PASS All event inputs withheld at source
+PASS Idempotent API delivery does not duplicate alerts
+PASS Agent cannot override authenticated site identity
+PASS Agent-only credential rejected by owner endpoint
+PASS Malformed JSON forwarded without false detection
+PASS Large body passes unchanged with explicit inspection gap
+PASS Chunked large request streams unchanged
+PASS Sensitive-only inputs excluded, not declared safe
+PASS Multipart passes but is explicitly outside model coverage
+PASS Unsupported WebSocket upgrade explicitly rejected
+PASS Unsupported or normal requests create no invented alerts
+PASS Investigation status persisted and audited
+PASS Dashboard pause actually changes gateway behavior without blocking
+PASS Paused configuration survives agent process restart
+PASS Dashboard resume restores real inference
+PASS Browser receives true alert update without page reload
+PASS Browser action updates API state
+PASS Manual browser analysis calls original model
+PASS Language toggle applies RTL and LTR
+PASS Phone layout has no horizontal page overflow
+PASS Dashboard browser has no JavaScript errors
+PASS Assistant retrieves real ML events in Arabic
+PASS Legacy personal portrait route no longer exists
+PASS Central outage does not stop monitored application
+PASS Detection during outage stored in durable local outbox
+PASS Central and agent restart preserves alerts and drains outbox
+PASS Recovered delivery acknowledged and removed from outbox
+PASS Origin outage returns honest 502
+PASS Actual origin failure stored as operational event
+PASS Rotate creates new different token
+PASS Old agent token revoked immediately
+PASS Persistent central events never contain test secrets
+PASS Session tokens not stored in plaintext
+PASS Report export includes real events
+PASS Logout invalidates owner session
+{"passed": 61, "failed": 0, "completed": true, "error": null}
